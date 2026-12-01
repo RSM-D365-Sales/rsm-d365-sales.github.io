@@ -88,6 +88,9 @@ h1 .accent{color:var(--blue-hi)}
 .row:hover{border-color:#34446a}
 .row.hit{border-color:var(--green);box-shadow:0 0 0 1px var(--green),0 10px 30px rgba(0,0,0,.4)}
 .row.hidden{display:none}
+.row.event{border:1px dashed #38a3f5;background:linear-gradient(135deg,rgba(0,156,222,.12) 0%,rgba(63,156,53,.07) 100%),var(--surface)}
+.r-event{display:inline-block;margin-bottom:6px;font-size:9.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#0b1120;background:#38a3f5;padding:2px 8px;border-radius:4px}
+.r-ver-lbl{margin-top:4px;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .r-icon{width:44px;height:44px;border-radius:6px;display:grid;place-items:center;font-size:22px;border:1px solid rgba(255,255,255,.08)}
 .r-name h2{font-size:16px;font-weight:700;line-height:1.3;color:#fff}
 .r-host{display:block;margin-top:4px;font-family:Consolas,'Cascadia Mono',monospace;font-size:11.5px;color:var(--muted);word-break:break-all}
@@ -252,15 +255,18 @@ h1 .accent{color:var(--blue-hi)}
     }).join('');
 
     function rowHTML(t) {
-      return '<article class="row" id="' + esc(t.id) + '">' +
+      return '<article class="row' + (t.event ? ' event' : '') + '" id="' + esc(t.id) + '">' +
         '<span class="r-icon" style="background:' + esc(t.bg) + '" aria-hidden="true">' + t.icon + '</span>' +
-        '<div class="r-name"><h2>' + esc(t.title) + '</h2>' +
+        '<div class="r-name">' + (t.event ? '<span class="r-event">' + esc(t.event) + '</span>' : '') + '<h2>' + esc(t.title) + '</h2>' +
           (t.site ? '<span class="r-host">' + esc(t.site) + '</span>' : '') +
           '<div class="r-tags">' + t.tags.map(function (g) { return '<span class="tag ' + keyOf(g) + '">' + esc(g) + '</span>'; }).join('') + '</div></div>' +
         '<p class="r-desc">' + t.desc + '</p>' +   /* desc is trusted HTML from tiles.js */
         '<div class="r-links">' + t.links.map(function (l, i) {
           return '<a class="lnk' + (i === 0 ? ' primary' : '') + '" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + (i === 0 ? EXT : '') + esc(l.label) + '</a>';
-        }).join('') + '</div>' +
+        }).join('') +
+        (t.versions && t.versions.length ? '<span class="r-ver-lbl">Versions</span>' + t.versions.map(function (v) {
+          return '<a class="lnk" href="' + esc(v.url) + '" target="_blank" rel="noopener">' + esc(v.label) + '</a>';
+        }).join('') : '') + '</div>' +
         '</article>';
     }
 
